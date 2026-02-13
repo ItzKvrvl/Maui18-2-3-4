@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="r18z4.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            HorizontalOptions="Center">
+
+            <Entry x:Name="kwota"
+                Keyboard="Numeric"
+                TextChanged="OnChanged"
+                Placeholder="kwota rachunku..."/>
+
+            <VerticalStackLayout>
+                <Label Text="Procent napiwku: " />
+                <Slider x:Name="SliderFonts"
+                Minimum="0" 
+                WidthRequest="300"
+                Maximum="30"    
+                Value="15" 
+                ValueChanged="OnChanged" />
+            </VerticalStackLayout>
+
+            <Label x:Name="AktualnyNapiwek"
+                Text="wybierz jaki % napiwku chcesz przeznaczyc" />
+
+            <HorizontalStackLayout
+                Spacing="20">
+                <Label Text="Podziel rachunek" />
+                <Switch x:Name="PodzialSwitch" 
+                   Toggled="OnSwitchToggled"
+                   OnColor="Green"      
+                   ThumbColor="White" />
+            </HorizontalStackLayout>
+            
+            <Entry x:Name="osoby"
+                Keyboard="Numeric"
+                TextChanged="OnChanged"   
+                Placeholder="Na ile osob dzielisz rachunek"
+                IsVisible="False"/>
+
+            <Label x:Name="Napiwek"
+                Text="Napiwek: " />
+
+            <Label x:Name="Suma"
+                Text="Suma: " />
+
+            <Label x:Name="NapiwekOsoba"
+                IsVisible="False"
+                Text="Na osobe: " />
+
+            <HorizontalStackLayout
+                Padding="10"
+                Spacing="20">
+
+                <Button x:Name="Btn10"
+                Clicked="Btn10_Clicked"
+                Text="10%"
+                HorizontalOptions="Fill"
+                WidthRequest="150"/>
+                <Button x:Name="Btn15"
+                Clicked="Btn15_Clicked"
+                Text="15%"
+                HorizontalOptions="Fill"
+                WidthRequest="150"/>
+                <Button x:Name="Btn20"
+                Clicked="Btn20_Clicked"
+                Text="20%"
+                HorizontalOptions="Fill"
+                WidthRequest="150"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

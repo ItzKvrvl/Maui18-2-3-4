@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="r18z3.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            HorizontalOptions="Center">
+
+            <!--POWIADOMIENIA-->
+            <Label
+                Text="Powiadomienia"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                FontSize="20"/>
+            <HorizontalStackLayout Spacing="15">
+                <Label Text="Powiadomienia push" 
+                   VerticalOptions="Center" />
+                <Switch x:Name="PushSwitch" 
+                   OnColor="Green" 
+                   ThumbColor="White" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="15">
+                <Label Text="Powiadomienia E-mail" 
+                    VerticalOptions="Center" />
+                <Switch x:Name="EmailSwitch" 
+                   OnColor="Green" 
+                   ThumbColor="White" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="15">
+                <Label Text="Powiadomienia SMS" 
+                    VerticalOptions="Center" />
+                <Switch x:Name="SMSSwitch" 
+                   OnColor="Green" 
+                   ThumbColor="White" />
+            </HorizontalStackLayout>
+
+            <!--WYGLAD-->
+            <Label
+                Text="Wyglad"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                FontSize="20"/>
+            <HorizontalStackLayout Spacing="15">
+                <Label Text="tryb ciemny" 
+                       VerticalOptions="Center" />
+                <Switch x:Name="modeSwitch" 
+                   OnColor="Green" 
+                   IsToggled="True"
+                   Toggled="OnModeToggled"
+                   ThumbColor="White" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="15">
+                <Label Text="Rozmiar czcionki" 
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout>
+                <Slider x:Name="SliderFonts"
+                    Minimum="12" 
+                    WidthRequest="240"
+                    Maximum="24" 
+                    Value="16" 
+                    ValueChanged="OnSliderValueChanged" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout>
+                <Label x:Name="LabelFontS" 
+                       Text="aktualny rozmiar czcionki: 16"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <!-- PRYWATNOSC -->
+            <Label
+                Text="Prywatność"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                FontSize="20"/>
+            <HorizontalStackLayout Spacing="10">
+                <CheckBox x:Name="UdostepnijCheckBox" 
+                    IsChecked="False" 
+                    Color="Green" />
+                <Label Text="Udostępniaj dane analityczne" 
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="10">
+                <CheckBox x:Name="PersonalizujCheckBox" 
+                    IsChecked="False" 
+                    Color="Green" />
+                <Label Text="Personalizowane reklamy" 
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <!-- PRZYCISKI / STOPKA -->
+            <Button x:Name="Zapis"
+                Text="Zapisz ustawienia"
+                Clicked="OnZapiszClicked"
+                HorizontalOptions="Fill" />
+            <Button
+                Text="Przywróć domyślne"
+                Background="#dddddd"
+                HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
